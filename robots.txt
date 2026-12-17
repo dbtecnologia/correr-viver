@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://assessoriacorrerviver.com.br/sitemap.xml

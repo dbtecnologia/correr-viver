@@ -1,0 +1,177 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  CalendarDays,
+  Check,
+  ChevronDown,
+  ExternalLink,
+  Instagram,
+  MapPin,
+  Menu,
+  MessageCircle,
+  MoveRight,
+  X,
+} from "lucide-react";
+import { siteConfig } from "@/config/site-config";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const gallery = [
+  { src: "/places/cti-track.png", alt: "Pista de atletismo do CTI em Taubaté", label: "CTI · Taubaté" },
+  { src: "/places/sedes-park.png", alt: "Área esportiva do Parque Municipal do Sedes", label: "Sedes · Taubaté" },
+  { src: "/places/taubate.png", alt: "Taubaté ao entardecer", label: "Taubaté" },
+  { src: "/places/online-coach.png", alt: "Treinador da Correr Viver acompanhando um treino", label: "online" },
+  { src: "/gallery/team-event.jpeg", alt: "Equipe Correr Viver reunida em uma prova", label: "comunidade" },
+  { src: "/gallery/team-running.jpeg", alt: "Equipe Correr Viver correndo junta", label: "treino" },
+  { src: "/gallery/rain-race.jpeg", alt: "Corredores da equipe durante uma prova", label: "superação" },
+  { src: "/gallery/group-training.jpeg", alt: "Equipe Correr Viver reunida para treinar", label: "equipe" },
+  { src: "/gallery/motivation.jpeg", alt: "Equipe Correr Viver correndo em um treino", label: "persistência" },
+  { src: "/gallery/race-three.jpeg", alt: "Três corredores em movimento", label: "ritmo" },
+  { src: "/gallery/triptych-run.jpeg", alt: "Corredores da equipe em diferentes momentos", label: "presença" },
+  { src: "/gallery/lead-runner.jpeg", alt: "Corredor da Correr Viver em treino", label: "caminho" },
+];
+
+const process = [
+  { number: "01", title: "Conhecer", text: "Entender seu histórico, sua rotina e o que você quer construir com a corrida." },
+  { number: "02", title: "Planejar", text: "Organizar um caminho de treino que respeite o seu momento e o seu objetivo." },
+  { number: "03", title: "Treinar", text: "Executar com orientação profissional e atenção ao que seu corpo comunica." },
+  { number: "04", title: "Acompanhar", text: "Observar o processo, ajustar o percurso e manter o movimento possível." },
+  { number: "05", title: "Evoluir", text: "Construir consistência para ir mais longe, no seu ritmo." },
+];
+
+function Logo({ inverse = false }: { inverse?: boolean }) {
+  return <a href="#inicio" className={`brand brand--official ${inverse ? "brand--inverse" : ""}`} aria-label="Correr Viver — início">
+    <Image className="brand-logo" src="/brand/correr-viver-logo.png" alt="Correr Viver — Assessoria em Corrida" width={140} height={72} priority={!inverse} />
+  </a>;
+}
+
+function SectionIntro({ kicker, title, body, light = false }: { kicker: string; title: React.ReactNode; body?: string; light?: boolean }) {
+  return <div className={`section-intro ${light ? "section-intro--light" : ""}`} data-reveal>
+    <div className="kicker"><span className="kicker-line" />{kicker}</div>
+    <h2>{title}</h2>
+    {body && <p>{body}</p>}
+  </div>;
+}
+
+export default function Home() {
+  const [loaded, setLoaded] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeFaq, setActiveFaq] = useState<number | null>(0);
+  const [selectedPlan, setSelectedPlan] = useState<string>(siteConfig.plans[0].name);
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  const [form, setForm] = useState({ name: "", phone: "", city: "Taubaté", level: "Estou começando", goal: "Começar a correr", modality: "Presencial" });
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const motionQuery = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const timer = window.setTimeout(() => setLoaded(true), 850);
+    const ctx = gsap.context(() => {
+      gsap.from(".hero-copy > *", { y: 28, opacity: 0, duration: 0.8, stagger: 0.07, delay: 0.9, ease: "power3.out" });
+      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
+        gsap.from(element, { y: motionQuery.matches ? 34 : 18, opacity: 0, duration: motionQuery.matches ? 0.9 : 0.45, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 88%", once: true } });
+      });
+      if (motionQuery.matches) {
+        gsap.to(".hero-image", { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+        gsap.to(".route-progress", { width: "100%", ease: "none", scrollTrigger: { trigger: ".methodology", start: "top 65%", end: "bottom 60%", scrub: true } });
+      }
+    }, heroRef);
+    return () => { window.clearTimeout(timer); ctx.revert(); };
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+  const whatsapp = (message: string) => `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(message)}`;
+  const submitForm = (event: React.FormEvent) => {
+    event.preventDefault();
+    const message = `Olá, Correr Viver! Meu nome é ${form.name}. Sou de ${form.city}. Nível: ${form.level}. Objetivo: ${form.goal}. Tenho interesse na modalidade ${form.modality}.`;
+    window.open(whatsapp(message), "_blank", "noopener,noreferrer");
+  };
+
+  return <main ref={heroRef}>
+    <div className={`preloader ${loaded ? "preloader--done" : ""}`} aria-hidden={loaded}>
+      <div className="preloader-inner"><span className="preloader-orbit orbit-blue" /><span className="preloader-orbit orbit-red" /><div className="preloader-mark">CV</div><p>correr <span>viver</span></p></div>
+    </div>
+
+    <header className={`site-header ${menuOpen ? "site-header--open" : ""}`}>
+      <Logo />
+      <nav className="desktop-nav" aria-label="Navegação principal">
+        {["Sobre", "Assessoria", "Método", "Locais", "Equipe", "Contato"].map((item, index) => <a key={item} href={["#sobre", "#assessoria", "#metodo", "#locais", "#equipe", "#contato"][index]}>{item}</a>)}
+      </nav>
+      <a className="header-cta" href={whatsapp("Olá, Correr Viver! Quero começar a correr.")} target="_blank" rel="noreferrer">Quero começar <ArrowUpRight size={17} /></a>
+      <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>{menuOpen ? <X /> : <Menu />}</button>
+      <div className="mobile-nav">{["Sobre", "Assessoria", "Método", "Locais", "Equipe", "Contato"].map((item, index) => <a key={item} onClick={closeMenu} href={["#sobre", "#assessoria", "#metodo", "#locais", "#equipe", "#contato"][index]}>{item}<ArrowUpRight size={17} /></a>)}</div>
+    </header>
+
+    <section className="hero" id="inicio">
+      <Image className="hero-image" src={siteConfig.heroImage} alt="Pessoa correndo ao amanhecer" fill priority sizes="100vw" />
+      <div className="hero-overlay" />
+      <div className="hero-grid" />
+      <div className="hero-copy page-pad">
+        <p className="eyebrow"><span className="pulse-dot" /> Taubaté · Vale do Paraíba</p>
+        <h1>Correr é<br /><span>viver.</span></h1>
+        <p className="hero-description">Descubra o prazer da corrida, supere seus limites e evolua com orientação profissional — no seu ritmo, com uma equipe que corre junto.</p>
+        <div className="hero-actions"><a className="button button--red" href="#contato">Quero fazer parte <ArrowUpRight size={18} /></a><a className="text-link text-link--light" href="#sobre">Conheça a assessoria <ArrowDownRight size={18} /></a></div>
+      </div>
+      <div className="hero-side-note">01 <span /> movimento contínuo</div>
+      <div className="scroll-cue"><span>role para descobrir</span><ArrowDownRight size={18} /></div>
+      <div className="hero-stamp"><span>CV</span><small>desde o<br />primeiro passo</small></div>
+    </section>
+
+    <div className="marquee" aria-label="Corrida, saúde, superação, disciplina, amizade, qualidade de vida"><div className="marquee-track"><span>corrida</span><i>•</i><strong>saúde</strong><i>•</i><span>superação</span><i>•</i><strong>disciplina</strong><i>•</i><span>amizade</span><i>•</i><strong>qualidade de vida</strong><i>•</i><span>corrida</span><i>•</i><strong>saúde</strong><i>•</i></div></div>
+
+    <section className="about section-light page-pad" id="sobre">
+      <div className="about-layout">
+        <SectionIntro kicker="uma forma de viver" title={<>Mais do que correr.<br /><span>Uma forma de viver.</span></>} body="A Correr Viver é uma assessoria esportiva de Taubaté voltada ao desenvolvimento de pessoas por meio da corrida. Com orientação profissional, planejamento e acompanhamento, cada corredor encontra um caminho possível para evoluir." />
+        <div className="about-statement" data-reveal><span>“</span><p>O treino começa no corpo, mas o que muda é a forma como você passa a ocupar a própria vida.</p><small>Correr Viver · Taubaté/SP</small></div>
+      </div>
+      <div className="about-foot" data-reveal><p><b>01</b> respeito ao seu ritmo</p><p><b>02</b> clareza no caminho</p><p><b>03</b> presença de equipe</p><a className="text-link" href="#metodo">Veja como funciona <MoveRight size={18} /></a></div>
+    </section>
+
+    <section className="coach section-blue page-pad">
+      <div className="coach-photo"><Image src={siteConfig.coachImage} alt="Imagem editorial de treinador de corrida" fill sizes="(max-width: 720px) 80vw, 42vw" loading="lazy" /></div>
+      <div className="coach-content" data-reveal><SectionIntro light kicker="quem corre ao seu lado" title={<>Conheça quem<br /><span>guia o caminho.</span></>} body="João Carlos Elisiário é o treinador responsável pela Correr Viver. A proposta é simples: unir orientação profissional, planejamento e acompanhamento para que cada pessoa encontre seu jeito de correr." /><div className="coach-credentials"><strong>João Carlos Elisiário</strong><span>Treinador responsável · {siteConfig.cref}</span><a className="text-link text-link--light" href={siteConfig.coachInstagram} target="_blank" rel="noreferrer">Instagram do treinador <Instagram size={17} /></a></div></div>
+      <div className="coach-number">02<span>/</span>04</div>
+    </section>
+
+    <section className="services section-light page-pad" id="assessoria">
+      <SectionIntro kicker="um treino com direção" title={<>Cada corredor.<br /><span>Um novo desafio.</span></>} body="Não existe uma única maneira de começar. Existe a próxima escolha certa para o seu momento." />
+      <div className="service-list" data-reveal>{siteConfig.services.map((service, index) => <a className="service-row" href="#contato" key={service.title}><span className="service-index">0{index + 1}</span><span className="service-title">{service.title}</span><span className="service-tag">{service.tag}</span><span className="service-description">{service.description}</span><ArrowUpRight className="service-arrow" size={22} /></a>)}</div>
+    </section>
+
+    <section className="methodology section-red page-pad" id="metodo">
+      <div className="method-head"><SectionIntro light kicker="o caminho" title={<>Seu ritmo.<br />Seu objetivo.<br /><span>Sua evolução.</span></>} /><p className="method-intro">A evolução não acontece em linha reta. Ela acontece quando o treino encontra a sua vida — e quando cada etapa faz sentido.</p></div>
+      <div className="route"><div className="route-track"><div className="route-progress" /></div>{process.map((step) => <div className="route-step" key={step.number} data-reveal><div className="route-marker">{step.number}</div><div><h3>{step.title}</h3><p>{step.text}</p></div></div>)}</div>
+    </section>
+
+    <section className="locations section-light page-pad" id="locais">
+      <SectionIntro kicker="onde a equipe se encontra" title={<>Encontre<br /><span>sua equipe.</span></>} body="Treinos presenciais em Taubaté e acompanhamento online para manter você em movimento, onde estiver." />
+      <div className="location-grid" data-reveal>{siteConfig.locations.map((location, index) => <article className={`location-card location-card--${index + 1}`} key={location.name}><div className="location-art"><Image src={["/places/cti-track.png", "/places/sedes-park.png", "/places/taubate.png", "/places/online-coach.png"][index]} alt={["Pista de atletismo do CTI em Taubaté", "Área esportiva do Parque Municipal do Sedes", "Taubaté ao entardecer", "Treinador da Correr Viver acompanhando um treino"][index]} fill sizes="(max-width: 720px) 100vw, 25vw" loading="lazy" /><span>0{index + 1}</span></div><div className="location-info"><h3>{location.name}</h3><p>{location.city}</p><a href={location.map} target="_blank" rel="noreferrer">{index === 3 ? "Consultar disponibilidade" : "Ver no mapa"}<ExternalLink size={15} /></a></div></article>)}</div>
+    </section>
+
+    <section className="gallery section-ink page-pad" id="equipe">
+      <div className="gallery-head"><SectionIntro light kicker="a comunidade" title={<>Juntos, vamos<br /><span>mais longe.</span></>} body="A corrida também é encontro: de pessoas, histórias, metas e novas versões de nós mesmos." /><a className="text-link text-link--light" href={siteConfig.instagram} target="_blank" rel="noreferrer">Acompanhe no Instagram <Instagram size={17} /></a></div>
+      <div className="gallery-strip" data-reveal>{gallery.map((item, index) => <button className={`gallery-item gallery-item--${index + 1}`} key={item.src} onClick={() => setLightbox(index)} aria-label={`Abrir imagem ${item.label}`}><Image className="gallery-image" src={item.src} alt={item.alt} fill sizes="(max-width: 720px) 66vw, 25vw" loading="lazy" /><span className="gallery-label">{item.label}<ArrowUpRight size={17} /></span></button>)}</div>
+    </section>
+
+    <section className="plans section-light page-pad" id="planos">
+      <SectionIntro kicker="o próximo passo" title={<>Comece a sua<br /><span>próxima conquista.</span></>} body="Escolha o formato que combina com sua rotina. A conversa começa no WhatsApp." />
+      <div className="plan-grid" data-reveal>{siteConfig.plans.map((plan, index) => <article className={`plan-card ${selectedPlan === plan.name ? "plan-card--active" : ""}`} key={plan.name} onMouseEnter={() => setSelectedPlan(plan.name)}><div className="plan-top"><span>0{index + 1}</span><Check size={18} /></div><h3>{plan.name}</h3><p>{plan.note}</p><a className="button button--outline" href={whatsapp(`Olá, Correr Viver! Tenho interesse no plano ${plan.name}.`)} target="_blank" rel="noreferrer">Consultar pelo WhatsApp <ArrowUpRight size={17} /></a></article>)}</div>
+    </section>
+
+    {siteConfig.book.enabled && <section className="book section-blue page-pad"><div className="book-cover"><div className="book-orbit" /><div className="book-title">correr<br /><span>viver</span></div><div className="book-subtitle">histórias e dicas<br />para correr a vida toda!</div><div className="book-author">João Carlos<br />Elisiário de Almeida</div></div><div className="book-copy" data-reveal><SectionIntro light kicker="um livro para levar consigo" title={<>Correr Viver.<br /><span>Para a vida toda.</span></>} body="Experiências, histórias e aprendizados relacionados à corrida em uma edição de João Carlos Elisiário de Almeida." /><div className="book-meta"><span>Cabral</span><span>ISBN {siteConfig.book.isbn}</span><span>{siteConfig.book.pages}</span></div>{siteConfig.book.link ? <a className="button button--white" href={siteConfig.book.link} target="_blank" rel="noreferrer">Conheça o livro <ArrowUpRight size={17} /></a> : <p className="pending-note">Link oficial de compra a confirmar.</p>}</div></section>}
+
+    <section className="faq section-light page-pad"><SectionIntro kicker="dúvidas comuns" title={<>Antes do primeiro<br /><span>passo.</span></>} /><div className="faq-list" data-reveal>{siteConfig.faq.map((item, index) => <div className={`faq-item ${activeFaq === index ? "faq-item--open" : ""}`} key={item.question}><button onClick={() => setActiveFaq(activeFaq === index ? null : index)} aria-expanded={activeFaq === index}><span>{item.question}</span><ChevronDown size={19} /></button><div className="faq-answer"><p>{item.answer}</p></div></div>)}</div></section>
+
+    <section className="contact section-red page-pad" id="contato"><div className="contact-top"><div><div className="kicker kicker--light"><span className="kicker-line" />pronto para começar?</div><h2>Toda grande<br />conquista começa<br /><span>com um passo.</span></h2></div><p>Não importa se você está começando ou buscando novos desafios. Encontre seu ritmo e venha correr com a gente.</p></div><form className="contact-form" onSubmit={submitForm}><label>Seu nome<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Como podemos chamar você?" /></label><label>WhatsApp<input required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="(00) 00000-0000" /></label><label>Cidade<input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} /></label><label>Nível de experiência<select value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value })}><option>Estou começando</option><option>Já corro regularmente</option><option>Tenho experiência em provas</option></select></label><label>Seu objetivo<select value={form.goal} onChange={(e) => setForm({ ...form, goal: e.target.value })}><option>Começar a correr</option><option>Qualidade de vida</option><option>Melhorar condicionamento</option><option>Correr 5 KM</option><option>Correr 10 KM</option><option>Correr 21 KM</option><option>Correr 42 KM</option><option>Melhorar performance</option></select></label><label>Modalidade desejada<select value={form.modality} onChange={(e) => setForm({ ...form, modality: e.target.value })}><option>Presencial</option><option>Online</option><option>Quero entender as opções</option></select></label><button className="button button--dark form-submit" type="submit">Quero fazer parte da Correr Viver <ArrowUpRight size={18} /></button></form></section>
+
+    <footer className="footer page-pad"><div className="footer-main"><Logo inverse /><div className="footer-sign"><strong>Correr Viver</strong><span>Assessoria esportiva em Taubaté/SP</span><span>{siteConfig.responsible} · {siteConfig.cref}</span></div><div className="footer-contact"><a href={whatsapp("Olá, Correr Viver!")} target="_blank" rel="noreferrer"><MessageCircle size={17} /> {siteConfig.phone}</a><a href={siteConfig.instagram} target="_blank" rel="noreferrer"><Instagram size={17} /> @assessoriacorrerviver</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Correr Viver. Todos os direitos reservados.</span><span>Desenvolvido por <b>DBTECNOLOGIA</b></span><a href="#inicio">Voltar ao início <ArrowUpRight size={15} /></a></div></footer>
+
+    {lightbox !== null && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Visualização da galeria" onClick={() => setLightbox(null)}><button onClick={() => setLightbox(null)} aria-label="Fechar visualização"><X /></button><div className="lightbox-image" onClick={(e) => e.stopPropagation()} style={{ backgroundImage: `url(${gallery[lightbox].src})` }} /><span>{gallery[lightbox].label}</span></div>}
+    <a className="whatsapp-float" href={whatsapp("Olá, Correr Viver! Quero saber mais sobre a assessoria.")} target="_blank" rel="noreferrer" aria-label="Falar com a Correr Viver pelo WhatsApp"><MessageCircle size={22} /><span>WhatsApp</span></a>
+  </main>;
+}
