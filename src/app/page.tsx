@@ -82,6 +82,17 @@ const testimonials = [
       { value: "REALIZAR", label: "sonhos com direção" },
     ],
   },
+  {
+    name: "Fabiano",
+    role: "Evolução dos 5 km às longas distâncias",
+    images: ["/testimonials/fabiano-run.jpg"],
+    alts: ["Fabiano correndo ao lado do treinador João Carlos Elisiário"],
+    quote: "Entrei para a assessoria em janeiro de 2025 com o objetivo de evoluir nos 5 km. Eu já mantinha uma vida ativa e praticava esportes, mas era mais focado em musculação e quase sempre deixava o cardio de lado. Conheci a assessoria quando ela esteve na igreja que frequento, em razão de uma corrida que aconteceria na ocasião. Naquele dia, foi realizado um treino simulado e eu me identifiquei imediatamente com o grupo e com a forma como o João conduzia a equipe. Também foi um reencontro depois de muitos anos: conheci o João na época em que ele praticava marcha atlética, e jogávamos futebol juntos. Com o tempo, a vida levou cada um para um caminho diferente. Voltando ao simulado, gostei muito da energia e da alegria da galera durante o percurso. Ao mesmo tempo, percebi o quanto ainda precisava evoluir na corrida! Desde que entrei, fiz amizades e encontrei ótimas companhias para os treinos. Com o passar do tempo, comecei a perceber minha evolução a cada dia. O João e toda a equipe da Correr Viver são extremamente dedicados, atenciosos e acompanham de perto cada etapa do treinamento. Cada segundo conquistado é uma vitória não apenas individual, mas de toda a equipe, que celebra junto a evolução de cada atleta. O que começou como uma intenção de melhorar nos 5 km me levou a correr provas de 10 km, 21 km e até 28 km, em ritmos que eu jamais imaginei alcançar. Realmente, correr com acompanhamento faz toda a diferença, e contar com uma equipe tão engajada quanto a Correr Viver é fundamental para evoluir. Muito obrigado, João e equipe!",
+    stats: [
+      { value: "jan/25", label: "início na assessoria" },
+      { value: "28 km", label: "maior distância" },
+    ],
+  },
 ];
 
 function Logo({ inverse = false }: { inverse?: boolean }) {
@@ -229,4 +240,5 @@ export default function Home() {
     <a className="whatsapp-float" href={whatsapp("Olá, Correr Viver! Quero saber mais sobre a assessoria.")} target="_blank" rel="noreferrer" aria-label="Falar com a Correr Viver pelo WhatsApp"><MessageCircle size={22} /><span>WhatsApp</span></a>
   </main>;
 }
+
 
