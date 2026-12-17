@@ -37,12 +37,40 @@ const gallery = [
   { src: "/gallery/lead-runner.jpeg", alt: "Corredor da Correr Viver em treino", label: "caminho" },
 ];
 
+const athleteCarousel = gallery.filter((item) => item.src.startsWith("/gallery/"));
+const initialHeroOrder = athleteCarousel.map((_, index) => index);
+
 const process = [
   { number: "01", title: "Conhecer", text: "Entender seu histórico, sua rotina e o que você quer construir com a corrida." },
   { number: "02", title: "Planejar", text: "Organizar um caminho de treino que respeite o seu momento e o seu objetivo." },
   { number: "03", title: "Treinar", text: "Executar com orientação profissional e atenção ao que seu corpo comunica." },
   { number: "04", title: "Acompanhar", text: "Observar o processo, ajustar o percurso e manter o movimento possível." },
   { number: "05", title: "Evoluir", text: "Construir consistência para ir mais longe, no seu ritmo." },
+];
+
+const testimonials = [
+  {
+    name: "Aluna da Correr Viver",
+    role: "Emagrecimento e evolução na corrida",
+    images: ["/testimonials/aluna-transformacao.png"],
+    alts: ["Aluna da Correr Viver em dois momentos da sua transformação"],
+    quote: "Entrei para a assessoria há um pouquinho mais de um ano porque queria emagrecer. Eu já corria na rua sozinha e sempre gostei desse esporte. Comecei pesando 115 quilos. O João fez uma planilha adaptada para a minha condição física e ali comecei o processo do meu emagrecimento e da minha evolução na corrida. Fiz meus primeiros 5 km em 43 minutos e hoje, com menos 35 quilos, faço em 26 minutos! Tudo isso com muita disciplina, com dor, com chuva, no sol estourando e até doente. Os professores sempre passaram treinos de acordo com o meu estado no dia, adaptando, ajudando e incentivando. Não desisti porque sempre tive essa base. Minha eterna gratidão ao João, aos professores Maria, Jonice, Cauê, Diego e Everton, e ao Jorge, que sempre nos auxilia com a hidratação nos treinos longos. Deus abençoe vocês!",
+    stats: [
+      { value: "−35 kg", label: "na jornada" },
+      { value: "26 min", label: "nos 5 km hoje" },
+    ],
+  },
+  {
+    name: "Franciele Firme",
+    role: "Atleta de Taubaté · corrida e performance",
+    images: ["/testimonials/franciele-rain.png", "/testimonials/franciele-race.png"],
+    alts: ["Franciele Firme correndo em uma prova na chuva", "Franciele Firme correndo em uma prova de rua"],
+    quote: "Sou Franciele Firme, atleta de Taubaté. A corrida mudou a minha vida e me transforma todos os dias. Comecei minha trajetória nos quilômetros em 2019. No início, a corrida foi uma válvula de escape para superar uma grande perda, mas me apaixonei pelo processo e por todo o bem-estar que esse esporte proporciona. Desde o primeiro momento, tive o privilégio de contar com o suporte do treinador João Carlos Elisiário, coach e treinador da assessoria Correr Viver, e isso foi essencial para toda a minha evolução. Treinos individualizados, atenção excelente com cada atleta e todo o cuidado humano — afinal, somos todos seres humanos, e nem sempre os treinos são sobre performar bem. Muitos deles são apenas para continuar e saber que somos capazes, e isso a assessoria sabe muito bem. Hoje, a corrida é muito mais que superação: além de ser o meu trabalho, é o lugar onde encontro a minha paz. Ela me mostra onde posso chegar e que sou capaz de superar os meus limites e alcançar meus sonhos, com esforço e dedicação. A corrida é um trabalho interminável, com a sensação inexplicável de sempre querer mais. Hoje eu sei que quero correr para o resto da minha vida. Além de performar, quero que ela continue sendo o melhor meio de deixar meu coração feliz e em paz. Que bom que eu comecei a correr. Que bom que eu dei o primeiro passo. Meu agradecimento sincero ao João Carlos Elisiário e a toda a equipe da Correr Viver, que me ajudam diariamente a alcançar meus objetivos.",
+    stats: [
+      { value: "2019", label: "começo da trajetória" },
+      { value: "∞", label: "correr para a vida toda" },
+    ],
+  },
 ];
 
 function Logo({ inverse = false }: { inverse?: boolean }) {
@@ -65,11 +93,20 @@ export default function Home() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [selectedPlan, setSelectedPlan] = useState<string>(siteConfig.plans[0].name);
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const [heroOrder, setHeroOrder] = useState(initialHeroOrder);
+  const [heroSlide, setHeroSlide] = useState(0);
   const [form, setForm] = useState({ name: "", phone: "", city: "Taubaté", level: "Estou começando", goal: "Começar a correr", modality: "Presencial" });
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    const carouselMotionQuery = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const motionQuery = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const shuffled = [...initialHeroOrder].sort(() => Math.random() - 0.5);
+    let carouselTimer: number | undefined;
+    if (carouselMotionQuery.matches) {
+      setHeroOrder(shuffled);
+      carouselTimer = window.setInterval(() => setHeroSlide((current) => (current + 1) % shuffled.length), 5200);
+    }
     const timer = window.setTimeout(() => setLoaded(true), 850);
     const ctx = gsap.context(() => {
       gsap.from(".hero-copy > *", { y: 28, opacity: 0, duration: 0.8, stagger: 0.07, delay: 0.9, ease: "power3.out" });
@@ -77,20 +114,21 @@ export default function Home() {
         gsap.from(element, { y: motionQuery.matches ? 34 : 18, opacity: 0, duration: motionQuery.matches ? 0.9 : 0.45, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 88%", once: true } });
       });
       if (motionQuery.matches) {
-        gsap.to(".hero-image", { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+        gsap.to(".hero-image-stage", { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
         gsap.to(".route-progress", { width: "100%", ease: "none", scrollTrigger: { trigger: ".methodology", start: "top 65%", end: "bottom 60%", scrub: true } });
       }
     }, heroRef);
-    return () => { window.clearTimeout(timer); ctx.revert(); };
+    return () => { if (carouselTimer) window.clearInterval(carouselTimer); window.clearTimeout(timer); ctx.revert(); };
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
   const whatsapp = (message: string) => `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(message)}`;
   const submitForm = (event: React.FormEvent) => {
     event.preventDefault();
-    const message = `Olá, Correr Viver! Meu nome é ${form.name}. Sou de ${form.city}. Nível: ${form.level}. Objetivo: ${form.goal}. Tenho interesse na modalidade ${form.modality}.`;
-    window.open(whatsapp(message), "_blank", "noopener,noreferrer");
+    const message = `Olá, Correr Viver! Meu nome é ${form.name}. Meu WhatsApp é ${form.phone}. Sou de ${form.city}. Nível: ${form.level}. Objetivo: ${form.goal}. Tenho interesse na modalidade ${form.modality}.`;
+    window.location.assign(whatsapp(message));
   };
+  const heroPhoto = athleteCarousel[heroOrder[heroSlide % heroOrder.length]];
 
   return <main ref={heroRef}>
     <div className={`preloader ${loaded ? "preloader--done" : ""}`} aria-hidden={loaded}>
@@ -100,15 +138,15 @@ export default function Home() {
     <header className={`site-header ${menuOpen ? "site-header--open" : ""}`}>
       <Logo />
       <nav className="desktop-nav" aria-label="Navegação principal">
-        {["Sobre", "Assessoria", "Método", "Locais", "Equipe", "Contato"].map((item, index) => <a key={item} href={["#sobre", "#assessoria", "#metodo", "#locais", "#equipe", "#contato"][index]}>{item}</a>)}
+        {["Sobre", "Assessoria", "Método", "Locais", "Equipe", "Depoimentos", "Contato"].map((item, index) => <a key={item} href={["#sobre", "#assessoria", "#metodo", "#locais", "#equipe", "#depoimentos", "#contato"][index]}>{item}</a>)}
       </nav>
       <a className="header-cta" href={whatsapp("Olá, Correr Viver! Quero começar a correr.")} target="_blank" rel="noreferrer">Quero começar <ArrowUpRight size={17} /></a>
       <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>{menuOpen ? <X /> : <Menu />}</button>
-      <div className="mobile-nav">{["Sobre", "Assessoria", "Método", "Locais", "Equipe", "Contato"].map((item, index) => <a key={item} onClick={closeMenu} href={["#sobre", "#assessoria", "#metodo", "#locais", "#equipe", "#contato"][index]}>{item}<ArrowUpRight size={17} /></a>)}</div>
+      <div className="mobile-nav">{["Sobre", "Assessoria", "Método", "Locais", "Equipe", "Depoimentos", "Contato"].map((item, index) => <a key={item} onClick={closeMenu} href={["#sobre", "#assessoria", "#metodo", "#locais", "#equipe", "#depoimentos", "#contato"][index]}>{item}<ArrowUpRight size={17} /></a>)}</div>
     </header>
 
     <section className="hero" id="inicio">
-      <Image className="hero-image" src={siteConfig.heroImage} alt="Pessoa correndo ao amanhecer" fill priority sizes="100vw" />
+      <div className="hero-image-stage"><Image key={heroPhoto.src} className="hero-image" src={heroPhoto.src} alt={heroPhoto.alt} fill priority sizes="100vw" /></div>
       <div className="hero-overlay" />
       <div className="hero-grid" />
       <div className="hero-copy page-pad">
@@ -158,16 +196,21 @@ export default function Home() {
       <div className="gallery-strip" data-reveal>{gallery.map((item, index) => <button className={`gallery-item gallery-item--${index + 1}`} key={item.src} onClick={() => setLightbox(index)} aria-label={`Abrir imagem ${item.label}`}><Image className="gallery-image" src={item.src} alt={item.alt} fill sizes="(max-width: 720px) 66vw, 25vw" loading="lazy" /><span className="gallery-label">{item.label}<ArrowUpRight size={17} /></span></button>)}</div>
     </section>
 
+    <section className="testimonials section-light page-pad" id="depoimentos">
+      <div className="testimonials-head"><SectionIntro kicker="histórias que movem" title={<>Resultados que<br /><span>começam por dentro.</span></>} body="Cada aluno tem um ponto de partida. O acompanhamento certo ajuda a transformar esforço em caminho, confiança e evolução." /><div className="testimonial-count"><strong>01</strong><span>depoimento publicado<br />mais histórias em breve</span></div></div>
+      <div className="testimonial-stack" data-reveal>{testimonials.map((testimonial) => <article className="testimonial-card" key={testimonial.name}><div className={`testimonial-photo ${testimonial.images.length > 1 ? "testimonial-photo--split" : ""}`}>{testimonial.images.map((image, imageIndex) => <div className="testimonial-photo-frame" key={image}><Image src={image} alt={testimonial.alts[imageIndex]} fill sizes={testimonial.images.length > 1 ? "(max-width: 720px) 50vw, 23vw" : "(max-width: 720px) 100vw, 46vw"} loading="lazy" /></div>)}<span>uma história real</span></div><div className="testimonial-body"><div className="testimonial-topline"><span>Taubaté · SP</span><span>comunidade Correr Viver</span></div><blockquote>“{testimonial.quote}”</blockquote><div className="testimonial-stats">{testimonial.stats.map((stat) => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}</div><div className="testimonial-byline"><strong>{testimonial.name}</strong><span>{testimonial.role}</span></div></div></article>)}</div>
+    </section>
+
     <section className="plans section-light page-pad" id="planos">
       <SectionIntro kicker="o próximo passo" title={<>Comece a sua<br /><span>próxima conquista.</span></>} body="Escolha o formato que combina com sua rotina. A conversa começa no WhatsApp." />
       <div className="plan-grid" data-reveal>{siteConfig.plans.map((plan, index) => <article className={`plan-card ${selectedPlan === plan.name ? "plan-card--active" : ""}`} key={plan.name} onMouseEnter={() => setSelectedPlan(plan.name)}><div className="plan-top"><span>0{index + 1}</span><Check size={18} /></div><h3>{plan.name}</h3><p>{plan.note}</p><a className="button button--outline" href={whatsapp(`Olá, Correr Viver! Tenho interesse no plano ${plan.name}.`)} target="_blank" rel="noreferrer">Consultar pelo WhatsApp <ArrowUpRight size={17} /></a></article>)}</div>
     </section>
 
-    {siteConfig.book.enabled && <section className="book section-blue page-pad"><div className="book-cover"><div className="book-orbit" /><div className="book-title">correr<br /><span>viver</span></div><div className="book-subtitle">histórias e dicas<br />para correr a vida toda!</div><div className="book-author">João Carlos<br />Elisiário de Almeida</div></div><div className="book-copy" data-reveal><SectionIntro light kicker="um livro para levar consigo" title={<>Correr Viver.<br /><span>Para a vida toda.</span></>} body="Experiências, histórias e aprendizados relacionados à corrida em uma edição de João Carlos Elisiário de Almeida." /><div className="book-meta"><span>Cabral</span><span>ISBN {siteConfig.book.isbn}</span><span>{siteConfig.book.pages}</span></div>{siteConfig.book.link ? <a className="button button--white" href={siteConfig.book.link} target="_blank" rel="noreferrer">Conheça o livro <ArrowUpRight size={17} /></a> : <p className="pending-note">Link oficial de compra a confirmar.</p>}</div></section>}
+    {siteConfig.book.enabled && <section className="book section-blue page-pad"><div className="book-cover"><Image src="/book/correr-viver-book.png" alt={`Capa do livro ${siteConfig.book.title}`} fill sizes="(max-width: 720px) 74vw, 350px" /></div><div className="book-copy" data-reveal><SectionIntro light kicker="um livro para levar consigo" title={<>Correr Viver.<br /><span>Para a vida toda.</span></>} body="Experiências, histórias e aprendizados relacionados à corrida em uma edição de João Carlos Elisiário de Almeida." /><div className="book-meta"><span>Cabral</span><span>ISBN {siteConfig.book.isbn}</span><span>{siteConfig.book.pages}</span></div>{siteConfig.book.link ? <a className="button button--white" href={siteConfig.book.link} target="_blank" rel="noreferrer">Conheça o livro <ArrowUpRight size={17} /></a> : <p className="pending-note">Link oficial de compra a confirmar.</p>}</div></section>}
 
     <section className="faq section-light page-pad"><SectionIntro kicker="dúvidas comuns" title={<>Antes do primeiro<br /><span>passo.</span></>} /><div className="faq-list" data-reveal>{siteConfig.faq.map((item, index) => <div className={`faq-item ${activeFaq === index ? "faq-item--open" : ""}`} key={item.question}><button onClick={() => setActiveFaq(activeFaq === index ? null : index)} aria-expanded={activeFaq === index}><span>{item.question}</span><ChevronDown size={19} /></button><div className="faq-answer"><p>{item.answer}</p></div></div>)}</div></section>
 
-    <section className="contact section-red page-pad" id="contato"><div className="contact-top"><div><div className="kicker kicker--light"><span className="kicker-line" />pronto para começar?</div><h2>Toda grande<br />conquista começa<br /><span>com um passo.</span></h2></div><p>Não importa se você está começando ou buscando novos desafios. Encontre seu ritmo e venha correr com a gente.</p></div><form className="contact-form" onSubmit={submitForm}><label>Seu nome<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Como podemos chamar você?" /></label><label>WhatsApp<input required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="(00) 00000-0000" /></label><label>Cidade<input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} /></label><label>Nível de experiência<select value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value })}><option>Estou começando</option><option>Já corro regularmente</option><option>Tenho experiência em provas</option></select></label><label>Seu objetivo<select value={form.goal} onChange={(e) => setForm({ ...form, goal: e.target.value })}><option>Começar a correr</option><option>Qualidade de vida</option><option>Melhorar condicionamento</option><option>Correr 5 KM</option><option>Correr 10 KM</option><option>Correr 21 KM</option><option>Correr 42 KM</option><option>Melhorar performance</option></select></label><label>Modalidade desejada<select value={form.modality} onChange={(e) => setForm({ ...form, modality: e.target.value })}><option>Presencial</option><option>Online</option><option>Quero entender as opções</option></select></label><button className="button button--dark form-submit" type="submit">Quero fazer parte da Correr Viver <ArrowUpRight size={18} /></button></form></section>
+    <section className="contact section-red page-pad" id="contato"><div className="contact-top"><div><div className="kicker kicker--light"><span className="kicker-line" />pronto para começar?</div><h2>Toda grande<br />conquista começa<br /><span>com um passo.</span></h2></div><p>Não importa se você está começando ou buscando novos desafios. Encontre seu ritmo e venha correr com a gente.</p></div><form className="contact-form" onSubmit={submitForm}><label>Seu nome<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Como podemos chamar você?" /></label><label>WhatsApp<input required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="(00) 00000-0000" /></label><label>Cidade<input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} /></label><label>Nível de experiência<select value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value })}><option>Estou começando</option><option>Já corro regularmente</option><option>Tenho experiência em provas</option></select></label><label>Seu objetivo<select value={form.goal} onChange={(e) => setForm({ ...form, goal: e.target.value })}><option>Começar a correr</option><option>Qualidade de vida</option><option>Melhorar condicionamento</option><option>Correr 5 KM</option><option>Correr 10 KM</option><option>Correr 21 KM</option><option>Correr 42 KM</option><option>Melhorar performance</option></select></label><label>Modalidade desejada<select value={form.modality} onChange={(e) => setForm({ ...form, modality: e.target.value })}><option>Presencial</option><option>Online</option><option>Quero entender as opções</option></select></label><button className="button button--dark form-submit" type="submit">Enviar para o WhatsApp <ArrowUpRight size={18} /></button></form></section>
 
     <footer className="footer page-pad"><div className="footer-main"><Logo inverse /><div className="footer-sign"><strong>Correr Viver</strong><span>Assessoria esportiva em Taubaté/SP</span><span>{siteConfig.responsible} · {siteConfig.cref}</span></div><div className="footer-contact"><a href={whatsapp("Olá, Correr Viver!")} target="_blank" rel="noreferrer"><MessageCircle size={17} /> {siteConfig.phone}</a><a href={siteConfig.instagram} target="_blank" rel="noreferrer"><Instagram size={17} /> @assessoriacorrerviver</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Correr Viver. Todos os direitos reservados.</span><span>Desenvolvido por <b>DBTECNOLOGIA</b></span><a href="#inicio">Voltar ao início <ArrowUpRight size={15} /></a></div></footer>
 
