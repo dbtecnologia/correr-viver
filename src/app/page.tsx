@@ -71,6 +71,17 @@ const testimonials = [
       { value: "∞", label: "correr para a vida toda" },
     ],
   },
+  {
+    name: "Atleta da Correr Viver",
+    role: "Disciplina, partilha e evolução",
+    images: ["/testimonials/partilha-runner.png", "/testimonials/partilha-duo.png"],
+    alts: ["Atleta da Correr Viver correndo em uma pista", "Dois atletas da Correr Viver correndo juntos"],
+    quote: "A corrida, para mim, significa estar apaixonada. Você mergulha nesse processo e busca o que melhor te prepara para correr. A corrida é muito mais do que um esporte: é um meio de se disciplinar. Também significa ser resiliente, determinada e disciplinada, características que contribuem para qualquer área da nossa vida. Embora seja um esporte individual, quando buscamos uma assessoria enxergamos além de nós mesmos e percebemos a força de fazer parte de um grupo que busca os mesmos objetivos. Como toda família, a assessoria Correr Viver, para mim, significa PARTILHA. Você encontra nesse grande grupo as suas referências na corrida, e a minha evolução é consequência da orientação focada e individual do meu treinador. O professor João olha para o aluno como um atleta: ele nos permite SONHAR e nos prepara para REALIZAR. Meu muito obrigada ao João e à assessoria Correr Viver por este ano de 2026 — não só pelos resultados, mas pela amizade, pelo direcionamento e por me permitir me tornar uma pessoa melhor.",
+    stats: [
+      { value: "PARTILHA", label: "a força do grupo" },
+      { value: "REALIZAR", label: "sonhos com direção" },
+    ],
+  },
 ];
 
 function Logo({ inverse = false }: { inverse?: boolean }) {
@@ -197,7 +208,7 @@ export default function Home() {
     </section>
 
     <section className="testimonials section-light page-pad" id="depoimentos">
-      <div className="testimonials-head"><SectionIntro kicker="histórias que movem" title={<>Resultados que<br /><span>começam por dentro.</span></>} body="Cada aluno tem um ponto de partida. O acompanhamento certo ajuda a transformar esforço em caminho, confiança e evolução." /><div className="testimonial-count"><strong>01</strong><span>depoimento publicado<br />mais histórias em breve</span></div></div>
+      <div className="testimonials-head"><SectionIntro kicker="histórias que movem" title={<>Resultados que<br /><span>começam por dentro.</span></>} body="Cada aluno tem um ponto de partida. O acompanhamento certo ajuda a transformar esforço em caminho, confiança e evolução." /><div className="testimonial-count"><strong>{String(testimonials.length).padStart(2, "0")}</strong><span>{testimonials.length === 1 ? "depoimento publicado" : "depoimentos publicados"}<br />mais histórias em breve</span></div></div>
       <div className="testimonial-stack" data-reveal>{testimonials.map((testimonial) => <article className="testimonial-card" key={testimonial.name}><div className={`testimonial-photo ${testimonial.images.length > 1 ? "testimonial-photo--split" : ""}`}>{testimonial.images.map((image, imageIndex) => <div className="testimonial-photo-frame" key={image}><Image src={image} alt={testimonial.alts[imageIndex]} fill sizes={testimonial.images.length > 1 ? "(max-width: 720px) 50vw, 23vw" : "(max-width: 720px) 100vw, 46vw"} loading="lazy" /></div>)}<span>uma história real</span></div><div className="testimonial-body"><div className="testimonial-topline"><span>Taubaté · SP</span><span>comunidade Correr Viver</span></div><blockquote>“{testimonial.quote}”</blockquote><div className="testimonial-stats">{testimonial.stats.map((stat) => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}</div><div className="testimonial-byline"><strong>{testimonial.name}</strong><span>{testimonial.role}</span></div></div></article>)}</div>
     </section>
 
@@ -218,3 +229,4 @@ export default function Home() {
     <a className="whatsapp-float" href={whatsapp("Olá, Correr Viver! Quero saber mais sobre a assessoria.")} target="_blank" rel="noreferrer" aria-label="Falar com a Correr Viver pelo WhatsApp"><MessageCircle size={22} /><span>WhatsApp</span></a>
   </main>;
 }
+
