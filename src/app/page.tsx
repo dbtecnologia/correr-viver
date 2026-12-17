@@ -24,7 +24,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const gallery = [
   { src: "/places/cti-track.png", alt: "Pista de atletismo do CTI em Taubaté", label: "CTI · Taubaté" },
-  { src: "/places/sedes-park.png", alt: "Área esportiva do Parque Municipal do Sedes", label: "Sedes · Taubaté" },
+  { src: "/places/sedes-park.jpg", alt: "Área esportiva do Parque Municipal do Sedes", label: "Sedes · Taubaté" },
   { src: "/places/taubate.png", alt: "Taubaté ao entardecer", label: "Taubaté" },
   { src: "/places/online-coach.png", alt: "Treinador da Correr Viver acompanhando um treino", label: "online" },
   { src: "/gallery/team-event.jpeg", alt: "Equipe Correr Viver reunida em uma prova", label: "comunidade" },
@@ -91,6 +91,17 @@ const testimonials = [
     stats: [
       { value: "jan/25", label: "início na assessoria" },
       { value: "28 km", label: "maior distância" },
+    ],
+  },
+  {
+    name: "Priscila Vicente",
+    role: "Superação, saúde e qualidade de vida",
+    images: ["/testimonials/priscila-pista.jpg"],
+    alts: ["Priscila Vicente correndo na pista"],
+    quote: "A corrida transformou minha vida! Comecei a correr aos 37 anos. Até então, havia fumado por 21 anos e chegado a pesar 92 kg. A corrida foi muito além de uma mudança física: transformou minha mente, fortaleceu minha autoestima e me ensinou a enfrentar os desafios da vida com mais força e determinação. Em um período de isolamento social, encontrar um grupo para treinar me mostrou o quanto a convivência, as amizades e a interação social são importantes para nossa saúde emocional. A corrida melhorou meu humor e trouxe mais leveza à minha vida. O mais gratificante é perceber que minha mudança também inspirou outras pessoas. Minha irmã começou a correr aos 50 anos, e meus sobrinhos também se motivaram a praticar o esporte depois que eu comecei a correr. Sou muito grata ao professor João Carlos e a todos da assessoria Correr Viver. O João ensina muito mais do que corrida. Seus ensinamentos são para a vida! É um exemplo de profissional dedicado e apaixonado pelo que faz. Hoje, entendo que a corrida é muito mais do que um esporte: é meu momento de cuidado comigo mesma, com meu corpo e minha mente. É liberdade, superação e qualidade de vida!",
+    stats: [
+      { value: "37 anos", label: "quando começou" },
+      { value: "92 kg", label: "ponto de partida" },
     ],
   },
 ];
@@ -210,7 +221,7 @@ export default function Home() {
 
     <section className="locations section-light page-pad" id="locais">
       <SectionIntro kicker="onde a equipe se encontra" title={<>Encontre<br /><span>sua equipe.</span></>} body="Treinos presenciais em Taubaté e acompanhamento online para manter você em movimento, onde estiver." />
-      <div className="location-grid" data-reveal>{siteConfig.locations.map((location, index) => <article className={`location-card location-card--${index + 1}`} key={location.name}><div className="location-art"><Image src={["/places/cti-track.png", "/places/sedes-park.png", "/places/taubate.png", "/places/online-coach.png"][index]} alt={["Pista de atletismo do CTI em Taubaté", "Área esportiva do Parque Municipal do Sedes", "Taubaté ao entardecer", "Treinador da Correr Viver acompanhando um treino"][index]} fill sizes="(max-width: 720px) 100vw, 25vw" loading="lazy" /><span>0{index + 1}</span></div><div className="location-info"><h3>{location.name}</h3><p>{location.city}</p><a href={location.map} target="_blank" rel="noreferrer">{index === 3 ? "Consultar disponibilidade" : "Ver no mapa"}<ExternalLink size={15} /></a></div></article>)}</div>
+      <div className="location-grid" data-reveal>{siteConfig.locations.map((location, index) => <article className={`location-card location-card--${index + 1}`} key={location.name}><div className="location-art"><Image src={["/places/cti-track.png", "/places/sedes-park.jpg", "/places/taubate.png", "/places/online-coach.png"][index]} alt={["Pista de atletismo do CTI em Taubaté", "Área esportiva do Parque Municipal do Sedes", "Taubaté ao entardecer", "Treinador da Correr Viver acompanhando um treino"][index]} fill sizes="(max-width: 720px) 100vw, 25vw" loading="lazy" /><span>0{index + 1}</span></div><div className="location-info"><h3>{location.name}</h3><p>{location.city}</p><a href={location.map} target="_blank" rel="noreferrer">{index === 3 ? "Consultar disponibilidade" : "Ver no mapa"}<ExternalLink size={15} /></a></div></article>)}</div>
     </section>
 
     <section className="gallery section-ink page-pad" id="equipe">
