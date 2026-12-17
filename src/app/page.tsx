@@ -24,7 +24,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const gallery = [
   { src: "/places/cti-track.png", alt: "Pista de atletismo do CTI em Taubaté", label: "CTI · Taubaté" },
-  { src: "/places/sedes-park.jpg", alt: "Área esportiva do Parque Municipal do Sedes", label: "Sedes · Taubaté" },
+  { src: "/places/sedes-park.png", alt: "Área esportiva do Parque Municipal do Sedes", label: "Sedes · Taubaté" },
   { src: "/places/taubate.png", alt: "Taubaté ao entardecer", label: "Taubaté" },
   { src: "/places/online-coach.png", alt: "Treinador da Correr Viver acompanhando um treino", label: "online" },
   { src: "/gallery/team-event.jpeg", alt: "Equipe Correr Viver reunida em uma prova", label: "comunidade" },
@@ -221,7 +221,7 @@ export default function Home() {
 
     <section className="locations section-light page-pad" id="locais">
       <SectionIntro kicker="onde a equipe se encontra" title={<>Encontre<br /><span>sua equipe.</span></>} body="Treinos presenciais em Taubaté e acompanhamento online para manter você em movimento, onde estiver." />
-      <div className="location-grid" data-reveal>{siteConfig.locations.map((location, index) => <article className={`location-card location-card--${index + 1}`} key={location.name}><div className="location-art"><Image src={["/places/cti-track.png", "/places/sedes-park.jpg", "/places/taubate.png", "/places/online-coach.png"][index]} alt={["Pista de atletismo do CTI em Taubaté", "Área esportiva do Parque Municipal do Sedes", "Taubaté ao entardecer", "Treinador da Correr Viver acompanhando um treino"][index]} fill sizes="(max-width: 720px) 100vw, 25vw" loading="lazy" /><span>0{index + 1}</span></div><div className="location-info"><h3>{location.name}</h3><p>{location.city}</p><a href={location.map} target="_blank" rel="noreferrer">{index === 3 ? "Consultar disponibilidade" : "Ver no mapa"}<ExternalLink size={15} /></a></div></article>)}</div>
+      <div className="location-grid" data-reveal>{siteConfig.locations.map((location, index) => <article className={`location-card location-card--${index + 1}`} key={location.name}><div className="location-art"><Image src={["/places/cti-track.png", "/places/sedes-park.png", "/places/taubate.png", "/places/online-coach.png"][index]} alt={["Pista de atletismo do CTI em Taubaté", "Área esportiva do Parque Municipal do Sedes", "Taubaté ao entardecer", "Treinador da Correr Viver acompanhando um treino"][index]} fill sizes="(max-width: 720px) 100vw, 25vw" loading="lazy" /><span>0{index + 1}</span></div><div className="location-info"><h3>{location.name}</h3><p>{location.city}</p><a href={location.map} target="_blank" rel="noreferrer">{index === 3 ? "Consultar disponibilidade" : "Ver no mapa"}<ExternalLink size={15} /></a></div></article>)}</div>
     </section>
 
     <section className="gallery section-ink page-pad" id="equipe">
