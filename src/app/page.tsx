@@ -93,6 +93,17 @@ const testimonials = [
       { value: "11 anos", label: "de transformação" },
     ],
   },
+  {
+    name: "Daniela Passos",
+    role: "Corredora em construção · Taubaté",
+    images: ["/testimonials/daniela-passos.png"],
+    alts: ["Daniela Passos correndo em uma prova de rua"],
+    quote: "Falar sobre corrida é, inevitavelmente, falar sobre a minha própria transformação, não apenas física, mas, sobretudo, humana. Para mim, a corrida é uma escolha pela saúde física e emocional, pela qualidade de vida e pelo cuidado comigo mesma. Em meio a tantas responsabilidades como professora, mãe e mulher, encontrei na corrida um tempo que é meu: necessário, legítimo e que me faz muito bem. A corrida tornou-se também um importante recurso emocional. Há dias em que corro com o coração leve; em outros, com a cabeça cheia de pensamentos e inquietações. E está tudo bem. O movimento do corpo também movimenta aquilo que sentimos e pensamos. Acredito que cada pessoa tenha suas próprias razões para correr. Somos pessoas diferentes, com histórias, idades, ritmos e objetivos distintos, mas encontramos na corrida uma possibilidade de conexão. Correr é troca, compartilhamento, experiência e vivência: é aprender com o outro, incentivar, ser incentivada e celebrar conquistas coletivamente. Nesse percurso, a assessoria Correr Viver tem um papel fundamental. O acompanhamento profissional nos permite compreender nosso corpo, respeitar nossos limites e evoluir com segurança. Meu carinho, minha admiração e minha gratidão ao professor João, aos demais professores e à assessoria por fazerem parte dessa construção. No dia 7 de dezembro de 2026, completei seis meses de corrida. Nesse período, foram 11 quilos a menos, uma conquista da qual me orgulho muito. Entretanto, seria reducionista mensurar essa transformação apenas pelos números da balança. O que ganhei nesses seis meses não cabe em números: disposição, confiança, autoestima, novas amizades e, principalmente, um olhar mais cuidadoso e generoso para mim mesma. Sou uma corredora em construção, assim como sou um ser humano em constante construção. Hoje, corro porque me faz bem, porque gosto das pessoas que encontro nesse caminho, das experiências que compartilho e da Daniela que venho descobrindo nesse processo. Não tenho pressa. Tenho vontade de continuar, aprender e viver. Afinal, grandes transformações também acontecem por meio de pequenos movimentos. Um passo de cada vez, na corrida e na vida.",
+    stats: [
+      { value: "−11 kg", label: "em seis meses" },
+      { value: "1 passo", label: "de cada vez" },
+    ],
+  },
 ];
 
 function Logo({ inverse = false }: { inverse?: boolean }) {
