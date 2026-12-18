@@ -104,6 +104,28 @@ const testimonials = [
       { value: "1 passo", label: "de cada vez" },
     ],
   },
+  {
+    name: "Priscila Vicente",
+    role: "Transformação, saúde e qualidade de vida",
+    images: ["/testimonials/priscila-vicente.png"],
+    alts: ["Priscila Vicente correndo na pista da Correr Viver"],
+    quote: "A corrida transformou minha vida! Comecei a correr aos 37 anos. Até então, havia fumado por 21 anos e chegado a pesar 92 kg. A corrida foi muito além de uma mudança física: transformou minha mente, fortaleceu minha autoestima e me ensinou a enfrentar os desafios da vida com mais força e determinação. Em um período de isolamento social, encontrar um grupo para treinar me mostrou o quanto a convivência, as amizades e a interação social são importantes para nossa saúde emocional. A corrida melhorou meu humor e trouxe mais leveza à minha vida. O mais gratificante é perceber que minha mudança também inspirou outras pessoas. Minha irmã começou a correr aos 50 anos, e meus sobrinhos também se motivaram a praticar o esporte depois que eu comecei a correr. Sou muito grata ao professor João Carlos e a todos da assessoria Correr Viver. O João ensina muito mais do que corrida. Seus ensinamentos são para a vida! Hoje, entendo que a corrida é muito mais do que um esporte: é meu momento de cuidado comigo mesma, com meu corpo e minha mente. É liberdade, superação e qualidade de vida!",
+    stats: [
+      { value: "37 anos", label: "quando começou" },
+      { value: "92 kg", label: "ponto de partida" },
+    ],
+  },
+  {
+    name: "Fabiano",
+    role: "Evolução nos 5 km · 10, 21 e 28 km",
+    images: ["/testimonials/fabiano.png"],
+    alts: ["Fabiano correndo com um atleta da Correr Viver"],
+    quote: "Entrei para a assessoria em janeiro de 2025 com o objetivo de evoluir nos 5 km. Eu já mantinha uma vida ativa e praticava esportes, mas era mais focado em musculação e quase sempre deixava o cardio de lado. Conheci a assessoria quando ela esteve na igreja que frequento, por causa de uma corrida que aconteceria na ocasião. Naquele dia, foi realizado um treino simulado e eu me identifiquei imediatamente com o grupo e com a forma como o João conduzia a equipe. Também foi um reencontro depois de muitos anos: conheci o João na época em que ele praticava marcha atlética, e jogávamos futebol juntos. Gostei muito da energia e da alegria da galera durante o percurso. Ao mesmo tempo, percebi o quanto ainda precisava evoluir na corrida. Desde que entrei, fiz amizades e encontrei ótimas companhias para os treinos. Com o passar do tempo, comecei a perceber minha evolução a cada dia. O João e toda a equipe da Correr Viver são extremamente dedicados, atenciosos e acompanham de perto cada etapa do treinamento. Cada segundo conquistado é uma vitória não apenas individual, mas de toda a equipe, que celebra junto a evolução de cada atleta. O que começou como uma intenção de melhorar nos 5 km me levou a correr provas de 10 km, 21 km e até 28 km, em ritmos que eu jamais imaginei alcançar. Correr com acompanhamento faz toda a diferença, e contar com uma equipe tão engajada quanto a Correr Viver é fundamental para evoluir. Muito obrigado, João e equipe!",
+    stats: [
+      { value: "5 km", label: "objetivo inicial" },
+      { value: "28 km", label: "maior distância" },
+    ],
+  },
 ];
 
 function Logo({ inverse = false }: { inverse?: boolean }) {
@@ -251,3 +273,4 @@ export default function Home() {
     <a className="whatsapp-float" href={whatsapp("Olá, Correr Viver! Quero saber mais sobre a assessoria.")} target="_blank" rel="noreferrer" aria-label="Falar com a Correr Viver pelo WhatsApp"><MessageCircle size={22} /><span>WhatsApp</span></a>
   </main>;
 }
+
