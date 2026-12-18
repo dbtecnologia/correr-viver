@@ -83,25 +83,14 @@ const testimonials = [
     ],
   },
   {
-    name: "Fabiano",
-    role: "Evolução dos 5 km às longas distâncias",
-    images: ["/testimonials/fabiano-run.jpg"],
-    alts: ["Fabiano correndo ao lado do treinador João Carlos Elisiário"],
-    quote: "Entrei para a assessoria em janeiro de 2025 com o objetivo de evoluir nos 5 km. Eu já mantinha uma vida ativa e praticava esportes, mas era mais focado em musculação e quase sempre deixava o cardio de lado. Conheci a assessoria quando ela esteve na igreja que frequento, em razão de uma corrida que aconteceria na ocasião. Naquele dia, foi realizado um treino simulado e eu me identifiquei imediatamente com o grupo e com a forma como o João conduzia a equipe. Também foi um reencontro depois de muitos anos: conheci o João na época em que ele praticava marcha atlética, e jogávamos futebol juntos. Com o tempo, a vida levou cada um para um caminho diferente. Voltando ao simulado, gostei muito da energia e da alegria da galera durante o percurso. Ao mesmo tempo, percebi o quanto ainda precisava evoluir na corrida! Desde que entrei, fiz amizades e encontrei ótimas companhias para os treinos. Com o passar do tempo, comecei a perceber minha evolução a cada dia. O João e toda a equipe da Correr Viver são extremamente dedicados, atenciosos e acompanham de perto cada etapa do treinamento. Cada segundo conquistado é uma vitória não apenas individual, mas de toda a equipe, que celebra junto a evolução de cada atleta. O que começou como uma intenção de melhorar nos 5 km me levou a correr provas de 10 km, 21 km e até 28 km, em ritmos que eu jamais imaginei alcançar. Realmente, correr com acompanhamento faz toda a diferença, e contar com uma equipe tão engajada quanto a Correr Viver é fundamental para evoluir. Muito obrigado, João e equipe!",
+    name: "Paloma",
+    role: "Atleta e maratonista · 11 anos de Correr Viver",
+    images: ["/testimonials/paloma.jpg"],
+    alts: ["Paloma correndo em uma prova de rua"],
+    quote: "Conheci a Correr Viver em 2015, quando decidi começar uma atividade física nova para me cuidar e ter mais disposição. O João iniciou o planejamento comigo, fomos evoluindo juntos e eu comecei a me apaixonar pela performance que a corrida proporciona. A Correr Viver tem um propósito que faz muito sentido para mim: mudar a vida das pessoas através do esporte. E essa é uma verdade vivida. Nesses 11 anos de Correr Viver, eu me fortaleci, transformei metas em realidade, desafiei meus limites, venci meus medos e passei a acreditar mais em mim. Vivi momentos incríveis com a corrida: conheci lugares lindos, me emocionei e me conectei com pessoas que hoje chamo de amigos. Para mim, correr é sinônimo de força e foco. É aceitar um desafio e fazer dele o seu objetivo. Correr é me sentir livre, ter poder de escolha e provar para mim mesma que posso alcançar tudo aquilo que meu coração desejar. A corrida me ensinou que, para chegar lá, é preciso paciência, constância e coragem para encarar os desencontros pelo caminho. A recompensa vem no momento mais especial. Nem tudo é só sobre correr: o que esse esporte ensina ultrapassa os passos, os quilômetros e os troféus. Esse esporte transforma, e eu me redescobri aqui, correndo. Hoje eu sou atleta, sou maratonista, eu sou Correr Viver.",
     stats: [
-      { value: "jan/25", label: "início na assessoria" },
-      { value: "28 km", label: "maior distância" },
-    ],
-  },
-  {
-    name: "Priscila Vicente",
-    role: "Superação, saúde e qualidade de vida",
-    images: ["/testimonials/priscila-pista.jpg"],
-    alts: ["Priscila Vicente correndo na pista"],
-    quote: "A corrida transformou minha vida! Comecei a correr aos 37 anos. Até então, havia fumado por 21 anos e chegado a pesar 92 kg. A corrida foi muito além de uma mudança física: transformou minha mente, fortaleceu minha autoestima e me ensinou a enfrentar os desafios da vida com mais força e determinação. Em um período de isolamento social, encontrar um grupo para treinar me mostrou o quanto a convivência, as amizades e a interação social são importantes para nossa saúde emocional. A corrida melhorou meu humor e trouxe mais leveza à minha vida. O mais gratificante é perceber que minha mudança também inspirou outras pessoas. Minha irmã começou a correr aos 50 anos, e meus sobrinhos também se motivaram a praticar o esporte depois que eu comecei a correr. Sou muito grata ao professor João Carlos e a todos da assessoria Correr Viver. O João ensina muito mais do que corrida. Seus ensinamentos são para a vida! É um exemplo de profissional dedicado e apaixonado pelo que faz. Hoje, entendo que a corrida é muito mais do que um esporte: é meu momento de cuidado comigo mesma, com meu corpo e minha mente. É liberdade, superação e qualidade de vida!",
-    stats: [
-      { value: "37 anos", label: "quando começou" },
-      { value: "92 kg", label: "ponto de partida" },
+      { value: "2015", label: "primeiro passo" },
+      { value: "11 anos", label: "de transformação" },
     ],
   },
 ];
@@ -248,8 +237,6 @@ export default function Home() {
     <footer className="footer page-pad"><div className="footer-main"><Logo inverse /><div className="footer-sign"><strong>Correr Viver</strong><span>Assessoria esportiva em Taubaté/SP</span><span>{siteConfig.responsible} · {siteConfig.cref}</span></div><div className="footer-contact"><a href={whatsapp("Olá, Correr Viver!")} target="_blank" rel="noreferrer"><MessageCircle size={17} /> {siteConfig.phone}</a><a href={siteConfig.instagram} target="_blank" rel="noreferrer"><Instagram size={17} /> @assessoriacorrerviver</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Correr Viver. Todos os direitos reservados.</span><span>Desenvolvido por <b>DBTECNOLOGIA</b></span><a href="#inicio">Voltar ao início <ArrowUpRight size={15} /></a></div></footer>
 
     {lightbox !== null && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Visualização da galeria" onClick={() => setLightbox(null)}><button onClick={() => setLightbox(null)} aria-label="Fechar visualização"><X /></button><div className="lightbox-image" onClick={(e) => e.stopPropagation()} style={{ backgroundImage: `url(${gallery[lightbox].src})` }} /><span>{gallery[lightbox].label}</span></div>}
-    <a className="whatsapp-float" href={whatsapp("Olá, Correr Viver! Quero saber mais sobre a assessoria.")} target="_blank" rel="noreferrer" aria-label="Falar com a Correr Viver pelo WhatsApp"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.49 2 2 6.48 2 12.02c0 1.77.46 3.44 1.34 4.94L2 22l5.19-1.36A9.98 9.98 0 0 0 12.04 22C17.56 22 22 17.52 22 12S17.56 2 12.04 2Zm0 18.18c-1.56 0-3.09-.42-4.42-1.21l-.32-.19-3.08.81.82-3-.21-.33a8.19 8.19 0 1 1 7.21 3.92Zm4.49-6.14c-.25-.13-1.48-.73-1.71-.81-.23-.09-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.29.19-.54.06-.25-.13-1.03-.38-1.96-1.21-.72-.64-1.21-1.43-1.35-1.68-.14-.25-.01-.39.11-.52.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.88-.21-.5-.42-.43-.57-.44h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.42 1.02 2.59c.13.17 1.76 2.69 4.26 3.77.6.26 1.08.41 1.45.53.61.19 1.17.16 1.61.1.49-.07 1.48-.6 1.69-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29Z" /></svg><span>WhatsApp</span></a>
+    <a className="whatsapp-float" href={whatsapp("Olá, Correr Viver! Quero saber mais sobre a assessoria.")} target="_blank" rel="noreferrer" aria-label="Falar com a Correr Viver pelo WhatsApp"><MessageCircle size={22} /><span>WhatsApp</span></a>
   </main>;
 }
-
-
